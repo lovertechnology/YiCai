@@ -54,6 +54,14 @@
     { industry: 'coils', name: '无铬耐指纹剂', model: '镀锌钢卷', description: '用于镀锌钢卷的耐指纹与防腐处理，面向卷钢表面防护。' },
     { industry: 'coils', name: '三价铬钝化剂', model: '卷钢钝化', description: '适用于镀锌钢卷的表面防腐处理。' }
   ];
+  products.push(
+    { industry: 'home', name: '脱脂磷化二合一', model: 'PF-259', description: '采用喷淋方式完成脱脂磷化处理，配套工位与水洗参数见下表。' },
+    { industry: 'home', name: '脱脂硅烷二合一', model: 'LN-269A', description: '与 FC-163 配套，用于喷淋脱脂硅烷工艺。' },
+    { industry: 'home', name: '钢桶涂装前无磷转化', model: 'LN-239A / LN-239B', description: '适用于钢桶制品涂装前喷淋处理，配套脱脂、水洗与封闭工序。' },
+    { industry: 'home', name: '涂装磷化液', model: '常规型磷化', description: '用于涂装底层的常规型前处理，配套表面调整剂及锌系、铁系皮膜处理产品详见技术资料。' },
+    { industry: 'aluminium', name: '三价铬钝化剂', model: '压铸铝防腐', description: '用于压铸铝件表面防腐处理。' },
+    { industry: 'coils', name: '六价铬钝化剂', model: '彩涂线 / 镀锌线', description: '公司产品资料列有用于彩涂线、镀锌线的六价铬钝化工艺。' }
+  );
 
   // 电泳涂装产品介绍，第 3、5–8 页。LN-279 与通用工业目录共用一条记录。
   const electrocoatProducts = [
@@ -94,6 +102,24 @@
     );
     const detail = element('div', 'product-detail');
     detail.append(element('p', '', product.description));
+    const related = window.YICAI_TECH.filter(record => record.models.includes(product.model));
+    if (!related.length && product.industry === 'electrocoat') {
+      related.push(window.YICAI_TECH.find(record => record.id === 'electrocoat-3'));
+    }
+    if (product.model === '常规型磷化') {
+      related.push(window.YICAI_TECH.find(record => record.id === 'general-10'));
+    }
+    if (related.length) {
+      const primary = related.find(record => record.flow) || related[0];
+      window.renderTechnicalContent(detail, primary, false);
+      const link = element('a', 'technical-link', '查看完整工位表与原始资料');
+      link.href = './technical.html#' + primary.id;
+      detail.append(link);
+    } else {
+      const link = element('a', 'technical-link', '查阅配套产品与性能资料');
+      link.href = './technical.html';
+      detail.append(link);
+    }
     item.append(summary, detail);
     return item;
   }
@@ -112,19 +138,10 @@
       }
 
       electrocoatIntro.hidden = key !== 'electrocoat';
-      const matches = key === 'all' ? allProducts.slice(0, 4)
+      const matches = key === 'all' ? allProducts
         : key === 'electrocoat' ? electrocoatProducts
         : products.filter(item => item.industry === key);
       list.replaceChildren(...matches.map(product => productRow(product, key === 'all' ? product.industry : key)));
-      if (key === 'all' && allProducts.length > matches.length) {
-        const more = button('product-more', '查看全部 ' + allProducts.length + ' 项产品与工艺');
-        more.addEventListener('click', () => {
-          const additional = allProducts.slice(matches.length).map(product => productRow(product));
-          more.replaceWith(...additional);
-          additional[0].querySelector('summary').focus();
-        });
-        list.append(more);
-      }
     }
 
     for (const [key, name] of [['all', '全部'], ...Object.entries(categories).map(([key, info]) => [key, info.label])]) {
@@ -157,7 +174,14 @@
       const relatedProducts = key === 'electrocoat' ? electrocoatProducts : products.filter(item => item.industry === key);
       for (const product of relatedProducts) {
         const entry = element('li');
-        entry.append(element('strong', '', product.name), element('span', '', product.model));
+        const label = element('summary', '', product.name + ' · ' + product.model);
+        const info = element('details');
+        info.append(label, element('p', '', product.description));
+        const related = window.YICAI_TECH.find(record => record.models.includes(product.model));
+        const link = element('a', 'technical-link', '查看详细参数与工艺表');
+        link.href = './technical.html' + (related ? '#' + related.id : '');
+        info.append(link);
+        entry.append(info);
         catalog.append(entry);
       }
       const browse = button('dialog-catalog', '查看适用产品');

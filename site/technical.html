@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11283f">
+  <title>技术资料中心 | 常熟益彩</title>
+  <meta name="description" content="查阅常熟益彩金属表面处理产品工艺、配比、控制参数、配套药剂目录及性能测试资料。">
+  <link rel="icon" href="./assets/yicai-icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./technical-data.js" defer></script>
+  <script src="./technical-render.js" defer></script>
+  <script src="./technical.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要内容</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="./index.html"><img src="./assets/yicai-icon.png" width="38" height="38" alt=""><span><strong>常熟益彩</strong><small>金属表面处理</small></span></a>
+    <nav aria-label="主导航"><a href="./index.html">首页</a><a href="./index.html#products">产品中心</a><a href="./technical.html" aria-current="page">技术资料</a><a href="./company.html">关于益彩</a></nav>
+    <a class="contact-link" href="./index.html">返回首页</a>
+  </div></header>
+  <main id="main">
+    <div class="technical-hero"><div class="wrap">
+      <p class="eyebrow">Technical resources</p><h1>技术资料中心</h1>
+      <p>从基材选择到工艺控制，查阅完整的产品参数与性能资料。</p>
+    </div></div>
+    <div class="wrap resource-layout">
+      <aside class="resource-sidebar" aria-label="技术资料检索">
+        <label for="resource-search">搜索型号或工艺</label>
+        <input id="resource-search" type="search" placeholder="例如 PB-255、磷化、盐雾">
+        <div class="resource-filters" role="group" aria-label="资料类别">
+          <button type="button" data-group="全部" aria-pressed="true">全部资料</button>
+          <button type="button" data-group="通用工业" aria-pressed="false">通用工业</button>
+          <button type="button" data-group="电泳涂装" aria-pressed="false">电泳涂装</button>
+          <button type="button" data-group="性能评价" aria-pressed="false">性能评价</button>
+        </div>
+        <p id="resource-count" role="status"></p>
+        <nav id="resource-index" aria-label="当前资料目录"></nav>
+      </aside>
+      <div id="resource-articles" class="resource-articles"></div>
+      <noscript>请启用 JavaScript 查看可检索的工艺参数表。</noscript>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 常熟市溢彩金属表面处理剂有限公司</span><a href="./index.html">返回首页</a></div></footer>
+</body>
+</html>

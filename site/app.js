@@ -17,7 +17,7 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-matchMedia('(min-width: 721px)').addEventListener('change', () => setMenu(false));
+matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
 
 const hero = document.querySelector('.hero');
 const heroImage = hero.querySelector('.hero-image');
