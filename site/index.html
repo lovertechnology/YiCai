@@ -37,7 +37,7 @@
   </header>
   <main id="main">
     <section class="hero" id="home" aria-label="公司业务展示" aria-roledescription="轮播">
-      <img class="hero-image" src="./assets/steel-coils.webp" alt="银灰色钢卷的层叠金属纹理" width="1913" height="822" fetchpriority="high">
+      <img class="hero-image is-active" src="./assets/steel-coils.webp" alt="银灰色钢卷的层叠金属纹理" width="1913" height="822" fetchpriority="high" draggable="false">
       <div class="hero-shade"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy" aria-live="polite">
@@ -57,6 +57,7 @@
             <span class="slide-total">03</span>
           </div>
           <div class="carousel-arrows">
+            <button id="toggle-autoplay" aria-label="暂停自动轮播" title="暂停自动轮播"><span class="playback-icon" aria-hidden="true"></span></button>
             <button id="prev-slide" aria-label="上一张"><i class="chevron left"></i></button>
             <button id="next-slide" aria-label="下一张"><i class="chevron"></i></button>
           </div>
