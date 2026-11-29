@@ -1,24 +1,29 @@
-window.renderTechnicalContent = function (target, record, includeOriginal = true) {
+window.renderTechnicalContent = function (target, record, model) {
   function node(tag, text, className) {
     const item = document.createElement(tag);
     if (text) item.textContent = text;
     if (className) item.className = className;
     return item;
   }
-  if (record.intro) target.append(node('p', record.intro));
+  if (record.intro && !model) target.append(node('p', record.intro));
   if (record.flow) {
     target.append(node('h3', '工艺流程'));
     const flow = node('ol', '', 'process-flow');
     record.flow.forEach(step => flow.append(node('li', step)));
     target.append(flow);
   }
-  for (const data of record.tables) {
+  const tables = record.tables.filter(data => !model || !data.models || data.models.includes(model));
+  for (const data of tables) {
+    if (data.title.startsWith('1000') && record.preparation) {
+      target.append(node('p', record.preparation, 'preparation-note'));
+    }
     const scroll = node('div', '', 'table-scroll');
     scroll.tabIndex = 0;
     scroll.setAttribute('role', 'region');
     scroll.setAttribute('aria-label', data.title + '，可横向滚动');
     const table = node('table', '', 'technical-table');
     if (data.headers.length > 2) table.classList.add('wide-table');
+    if (data.process) table.classList.add('process-table');
     table.append(node('caption', data.title));
     const head = node('thead');
     const header = node('tr');
@@ -29,11 +34,20 @@ window.renderTechnicalContent = function (target, record, includeOriginal = true
     });
     head.append(header);
     const body = node('tbody');
-    for (const row of data.rows) {
+    for (const [rowIndex, row] of data.rows.entries()) {
       const tr = node('tr');
       row.forEach((value, index) => {
-        const cell = node(index === 0 ? 'th' : 'td', value);
+        const cell = node(index === 0 ? 'th' : 'td');
         if (index === 0) cell.scope = 'row';
+        cell.dataset.label = data.headers[index];
+        if (data.process && index === 0) {
+          cell.append(node('span', String(rowIndex + 1).padStart(2, '0'), 'process-step'));
+        }
+        const content = node('div', '', 'cell-content');
+        const lines = Array.isArray(value) ? value : [value];
+        for (const line of lines) content.append(node('span', line, 'cell-line'));
+        cell.append(content);
+        if (lines.some(line => line.includes('待确认'))) cell.classList.add('needs-confirmation');
         tr.append(cell);
       });
       body.append(tr);
@@ -42,25 +56,11 @@ window.renderTechnicalContent = function (target, record, includeOriginal = true
     scroll.append(table);
     target.append(scroll);
   }
-  if (record.note) target.append(node('p', record.note, 'source-note'));
-  const source = node('p', record.source + ' · 第 ' + record.page + ' 页', 'source-note');
-  target.append(source);
-  if (includeOriginal) {
-    const details = node('details', '', 'source-page');
-    details.append(node('summary', '查看本页完整原始图表'));
-    const link = node('a', '', 'original-page-link');
-    link.href = './assets/technical/' + record.id + '.webp';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.setAttribute('aria-label', record.title + '，打开高清原页');
-    const image = node('img');
-    image.src = link.href;
-    image.alt = record.source + '第 ' + record.page + ' 页，' + record.title + '完整内容';
-    image.loading = 'lazy';
-    image.width = 2496;
-    image.height = 1404;
-    link.append(image);
-    details.append(node('p', '点击图表可在新窗口中放大查看。'), link);
-    target.append(details);
+  if (record.note) {
+    const note = node('aside', '', 'data-note');
+    note.append(node('strong', '数据说明'), node('p', record.note));
+    target.append(note);
   }
+  const source = node('p', '资料依据《' + record.source + '》第 ' + record.page + ' 页', 'source-note');
+  target.append(source);
 };

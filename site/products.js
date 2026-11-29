@@ -3,36 +3,36 @@
     auto: {
       title: '汽车及零部件',
       label: '汽车',
-      image: 'equipment.webp',
-      imageAlt: '产品资料中的家电及汽车行业表面处理设备示例',
+      image: 'industry-auto.webp',
+      imageAlt: '汽车及零部件行业应用场景示意',
       intro: '围绕汽车车身和零部件涂装，提供硅烷成膜与阴极电泳前磷化处理产品。'
     },
     home: {
       title: '家电与五金',
       label: '家电五金',
-      image: 'equipment.webp',
-      imageAlt: '产品资料中的家电及汽车行业表面处理设备示例',
+      image: 'industry-home.webp',
+      imageAlt: '家电行业应用场景示意',
       intro: '面向家电金属制品和五金工件，覆盖涂装前无磷转化、耐磨磷化及塑性加工磷化。'
     },
     aluminium: {
       title: '铝制品',
       label: '铝制品',
-      image: 'aluminium-line.webp',
-      imageAlt: '产品资料中的铝制品前处理产线示例',
+      image: 'industry-aluminium.webp',
+      imageAlt: '铝制品行业应用场景示意',
       intro: '针对铝型材、铝单板、轮毂与压铸铝件，按工件形态与后续涂装要求选择钝化工艺。'
     },
     coils: {
       title: '卷钢与卷铝',
       label: '卷钢卷铝',
-      image: 'production-line.webp',
-      imageAlt: '产品资料中的卷材前处理产线示例',
+      image: 'industry-coils.webp',
+      imageAlt: '卷材行业应用场景示意',
       intro: '服务于铝卷辊涂前处理及镀锌钢卷防腐，提供无铬钝化、耐指纹和三价铬钝化产品。'
     },
     electrocoat: {
       title: '电泳涂装前处理',
       label: '电泳涂装前处理',
-      image: 'industry-electrocoat.webp',
-      imageAlt: '电泳涂装资料中的槽式处理产线',
+      image: 'industry-ecoat.webp',
+      imageAlt: '电泳涂装前处理应用场景示意',
       intro: '面向钢铁、镀锌件与铝材，提供阴极电泳前的三元系磷化、二元系磷化和无磷转化工艺，并配套脱脂、表调与封闭产品。'
     }
   };
@@ -110,9 +110,10 @@
       related.push(window.YICAI_TECH.find(record => record.id === 'general-10'));
     }
     if (related.length) {
-      const primary = related.find(record => record.flow) || related[0];
-      window.renderTechnicalContent(detail, primary, false);
-      const link = element('a', 'technical-link', '查看完整工位表与原始资料');
+      const group = category === 'electrocoat' ? '电泳涂装' : '通用工业';
+      const primary = related.find(record => record.group === group) || related[0];
+      window.renderTechnicalContent(detail, primary, product.model);
+      const link = element('a', 'technical-link', '查看完整工艺与技术数据');
       link.href = './technical.html#' + primary.id;
       detail.append(link);
     } else {

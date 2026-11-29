@@ -155,10 +155,34 @@ body:has(dialog[open]) { overflow: hidden; }
 .technical-table tbody th { font-weight: 550; min-width: 115px; color: #293f54; }
 .technical-table tr:nth-child(even) { background: #f8fafc; }
 .technical-table tr:last-child td, .technical-table tr:last-child th { border-bottom: 0; }
+.cell-content { min-width: 0; }
+.cell-line { display: block; }
+.cell-line + .cell-line { margin-top: 5px; }
+.process-table { table-layout: fixed; }
+.process-table th:first-child { width: 18%; }
+.process-table th:nth-child(2) { width: 22%; }
+.process-table th:nth-child(3) { width: 13%; }
+.process-table th:nth-child(4) { width: 47%; }
+.process-step { display: block; color: #317c94; font-size: .8rem; font-variant-numeric: tabular-nums; margin-bottom: 5px; }
+.needs-confirmation { background: #fff5df; color: #735421; }
+.data-note { margin: 20px 0; padding: 18px 20px; border-left: 3px solid #258dad; background: #edf4f7; color: #314f68; line-height: 1.8; }
+.data-note strong { display: block; margin-bottom: 6px; font-size: .95rem; }
+.data-note p { font-size: .94rem; }
+.preparation-note { padding: 18px 20px; background: #f3f6f8; line-height: 1.8; border-radius: 4px; }
 .source-note { color: #5b6c7c; font-size: .88rem; margin: 10px 0; }
-.source-page summary { color: #1b5b99; cursor: pointer; padding-block: 10px; font-weight: 550; }
-.source-page > p { color: var(--muted); margin: 8px 0 14px; }
-.source-page img { width: 100%; height: auto; border: 1px solid #dae1e8; }
+@media (max-width: 720px) {
+  .technical-table.wide-table { display: block; min-width: 0; table-layout: auto; }
+  .wide-table caption { display: block; }
+  .wide-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .wide-table tbody, .wide-table tr { display: block; }
+  .wide-table tbody tr { padding: 14px 16px; border-bottom: 1px solid #dce5ec; }
+  .wide-table tbody tr:last-child { border-bottom: 0; }
+  .wide-table tbody th:first-child { display: flex; gap: 10px; align-items: baseline; width: auto; min-width: 0; padding: 0 0 12px; border: 0; color: #163659; }
+  .wide-table tbody td { display: grid; grid-template-columns: 78px minmax(0,1fr); gap: 12px; padding: 8px 0; border: 0; }
+  .wide-table tbody td::before { content: attr(data-label); font-size: .83rem; color: #60768a; line-height: 1.8; }
+  .wide-table .cell-content { overflow-wrap: anywhere; }
+  .wide-table .process-step { margin: 0; }
+}
 .technical-hero { color: white; background: #11283f; padding-block: clamp(48px,6vw,86px); }
 .technical-hero .eyebrow { color: #c2d5e6; }
 .technical-hero h1 { margin: 0 0 18px; font-size: clamp(2.3rem,4vw,3.8rem); }
@@ -208,7 +232,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .filter-list { flex-direction: row; flex-wrap: wrap; gap: 8px; }
   .filter-button { border: 1px solid var(--line); border-radius: 4px; padding: 8px 14px; }
 }
-@media (max-width: 720px) {
+@media (max-width: 900px) {
   .resource-layout { grid-template-columns: minmax(0,1fr); gap: 30px; padding-top: 25px; }
   .resource-sidebar { position: static; max-height: none; padding: 0; }
   #resource-index { max-height: 200px; overflow-y: auto; }
