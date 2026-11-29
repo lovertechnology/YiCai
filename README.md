@@ -8,7 +8,7 @@
 
 全站采用已确认的 YC 图形及“常熟益彩”字标，横版 Logo 为 `site/assets/yicai-logo.png`，独立图形为 `site/assets/yicai-mark.png`。全站导航交互见 `site/navigation.js`，视觉与响应式排版在 `site/style.css` 中维护。
 
-首页轮播使用本地加载的 GSAP 3.15.1，文件位于 `site/vendor/gsap-3.15.1.min.js`，保留了官方版权及许可头。连续操作会从当前画面位置重新计算目标，自动播放间隔为 6 秒，切换动画约 0.62 秒。
+首页轮播使用本地加载的 GSAP 3.15.1，文件位于 `site/vendor/gsap-3.15.1.min.js`，保留了官方版权及许可头。连续操作会从当前画面位置重新计算目标，自动播放通过 GSAP delayedCall 调度，间隔为 6 秒，切换动画约 0.62 秒。鼠标停留和普通点击后继续轮播，可通过暂停按钮停止。系统减少动态效果时使用即时切换；键盘焦点进入轮播控件、页面处于后台或首屏移出可视区时暂停。
 
 `site/technical.html` 为技术资料中心，参数、流程、配套产品与性能表格在 `site/technical-data.js` 中维护。两份产品资料的 18 页正文原图保存在 `site/assets/technical/`。原资料中部分配制型号与参数存在不一致，已在网页对应位置注明。
 

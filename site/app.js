@@ -48,12 +48,11 @@ let targetPosition = 0;
 let timeline;
 let requestToken = 0;
 let transitioning = false;
-let autoplayEnabled = !motionPreference.matches;
-let hovering = false;
+let autoplayEnabled = true;
 let focusPaused = false;
 let inView = true;
 let touchStart = null;
-let timer;
+const autoplayCall = gsap.delayedCall(interval / 1000, () => showSlide(currentSlide + 1, 1)).pause();
 
 function renderImages() {
   setImagePositions.forEach((setPosition, index) => {
@@ -82,15 +81,15 @@ function updateSlide(index) {
 }
 
 function scheduleAutoplay() {
-  clearTimeout(timer);
+  autoplayCall.pause();
   const label = autoplayEnabled ? '暂停自动轮播' : '播放自动轮播';
   playback.setAttribute('aria-label', label);
   playback.title = label;
   playback.dataset.paused = String(!autoplayEnabled);
-  copy.setAttribute('aria-live', autoplayEnabled && !focusPaused && !hovering ? 'off' : 'polite');
-  if (!autoplayEnabled || transitioning || hovering || touchStart || document.hidden ||
+  copy.setAttribute('aria-live', autoplayEnabled && !focusPaused ? 'off' : 'polite');
+  if (!autoplayEnabled || transitioning || touchStart || document.hidden ||
       !inView || focusPaused) return;
-  timer = setTimeout(() => showSlide(currentSlide + 1, 1), interval);
+  autoplayCall.restart(true);
 }
 
 function finishTransition() {
@@ -157,19 +156,12 @@ playback.addEventListener('click', () => {
   if (autoplayEnabled) focusPaused = false;
   scheduleAutoplay();
 });
-hero.addEventListener('pointerenter', event => {
-  if (event.pointerType !== 'mouse') return;
-  hovering = true;
+hero.addEventListener('focusin', event => {
+  focusPaused = event.target.matches(':focus-visible');
   scheduleAutoplay();
 });
-hero.addEventListener('pointerleave', event => {
-  if (event.pointerType !== 'mouse') return;
-  hovering = false;
-  scheduleAutoplay();
-});
-hero.addEventListener('focusin', () => { focusPaused = true; scheduleAutoplay(); });
 hero.addEventListener('focusout', () => requestAnimationFrame(() => {
-  focusPaused = hero.contains(document.activeElement);
+  focusPaused = hero.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
   scheduleAutoplay();
 }));
 document.addEventListener('visibilitychange', scheduleAutoplay);
@@ -178,7 +170,6 @@ new IntersectionObserver(([entry]) => {
   scheduleAutoplay();
 }, { threshold: .2 }).observe(hero);
 motionPreference.addEventListener('change', () => {
-  autoplayEnabled = !motionPreference.matches;
   if (motionPreference.matches && timeline) timeline.progress(1);
   scheduleAutoplay();
 });
@@ -189,6 +180,8 @@ hero.addEventListener('keydown', event => {
   showSlide(currentSlide + direction, direction);
 });
 hero.addEventListener('pointerdown', event => {
+  focusPaused = false;
+  scheduleAutoplay();
   if (event.pointerType === 'mouse' || !event.isPrimary || event.target.closest('a,button')) return;
   touchStart = { x: event.clientX, y: event.clientY };
   hero.setPointerCapture(event.pointerId);
