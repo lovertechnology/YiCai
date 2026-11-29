@@ -6,6 +6,8 @@
 
 公司全称为常熟市溢彩金属表面处理剂有限公司，简称常熟益彩。产品中心依据项目根目录的公司介绍、通用工业与电泳涂装资料编写。行业详情中的产线图片来自原资料，首页图片为生成的应用场景示意。产品信息收录于 `site/products.js`，首页文案见 `site/index.html` 与 `site/app.js`。
 
+全站采用已确认的 YC 图形及“常熟益彩”字标，横版 Logo 为 `site/assets/yicai-logo.png`，独立图形为 `site/assets/yicai-mark.png`。全站导航交互见 `site/navigation.js`，视觉与响应式排版在 `site/style.css` 中维护。
+
 `site/technical.html` 为技术资料中心，参数、流程、配套产品与性能表格在 `site/technical-data.js` 中维护。两份产品资料的 18 页正文原图保存在 `site/assets/technical/`。原资料中部分配制型号与参数存在不一致，已在网页对应位置注明。
 
 `site/company.html` 为完整公司介绍，含公司概况、业务领域、研发制造、资质荣誉、发展历程、企业文化、客户业绩、服务网络和联系方式。待补资料在页面中以“待补充”明确标记，后续直接编辑该文件中的对应栏目即可。

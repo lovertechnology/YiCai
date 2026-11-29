@@ -6,9 +6,10 @@
   <meta name="theme-color" content="#0c1b2b">
   <meta name="description" content="常熟市溢彩金属表面处理剂有限公司，简称常熟益彩。了解工业清洗、磷化、无磷转化、钝化与阴极电泳涂装前处理产品。">
   <title>常熟益彩 | 金属表面处理</title>
-  <link rel="icon" href="./assets/yicai-icon.png">
+  <link rel="icon" href="./assets/yicai-mark.png">
   <link rel="preload" as="image" href="./assets/steel-coils.webp">
   <link rel="stylesheet" href="./style.css">
+  <script src="./navigation.js" defer></script>
   <script src="./app.js" defer></script>
   <script src="./technical-data.js" defer></script>
   <script src="./technical-render.js" defer></script>
@@ -19,8 +20,7 @@
   <header class="header">
     <div class="wrap header-inner">
       <a class="brand" href="#home" aria-label="常熟益彩首页">
-        <img src="./assets/yicai-icon.png" width="38" height="38" alt="">
-        <span><strong>常熟益彩</strong><small>金属表面处理</small></span>
+        <img src="./assets/yicai-logo.png" width="2172" height="724" alt="常熟益彩 · 金属表面处理">
       </a>
       <nav id="navigation" aria-label="主导航">
         <a href="#home" aria-current="location">首页</a>
@@ -66,7 +66,7 @@
     <section class="section solutions" id="solutions" aria-labelledby="solutions-title">
       <div class="wrap">
         <div class="section-heading">
-          <div><p class="eyebrow" lang="en">Industry solutions</p><h2 id="solutions-title">行业解决方案</h2></div>
+          <div><h2 id="solutions-title">行业解决方案</h2></div>
           <p class="section-intro">围绕基材特性与涂装工艺，<br>探索适合您所在行业的前处理方案。</p>
         </div>
         <div class="industry-grid">
@@ -95,18 +95,25 @@
     </section>
     <section class="section products" id="products" aria-labelledby="product-title">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow" lang="en">Product portfolio</p><h2 id="product-title">产品中心</h2></div><div class="section-intro"><p>按行业或工艺筛选，展开查看参数、流程与配套产品。</p><a class="technical-link" href="./technical.html">查阅完整技术资料与性能表格</a></div></div>
-        <div id="electrocoat">
-          <div id="product-filters" class="filter-list" role="group" aria-label="按行业或工艺筛选产品"></div>
-          <p id="electrocoat-intro" class="catalog-intro" hidden>阴极电泳前处理涵盖三元系磷化、二元系磷化与无磷转化工艺，并配套脱脂剂、活性剂、表面调整剂和封闭剂。</p>
+        <div class="section-heading"><div><h2 id="product-title">产品中心</h2></div><div class="section-intro"><p>按行业或工艺筛选，展开查看参数、流程与配套产品。</p><a class="technical-link" href="./technical.html">查阅完整技术资料与性能表格</a></div></div>
+        <div class="catalog-layout" id="electrocoat">
+          <aside class="catalog-sidebar" aria-label="产品分类">
+            <h3>按应用查找</h3>
+            <div id="product-filters" class="filter-list" role="group" aria-label="按行业或工艺筛选产品"></div>
+            <a class="catalog-resource" href="./technical.html"><strong>技术资料中心</strong><span>工位表、控制参数<br>与性能测试资料</span></a>
+          </aside>
+          <div class="catalog-content">
+            <p id="electrocoat-intro" class="catalog-intro" hidden>阴极电泳前处理涵盖三元系磷化、二元系磷化与无磷转化工艺，并配套脱脂剂、活性剂、表面调整剂和封闭剂。</p>
+            <div class="product-list-heading" aria-hidden="true"><span>应用领域</span><span>产品与工艺</span><span>型号 / 用途</span><span></span></div>
+            <div id="product-list" class="product-list"></div>
+          </div>
         </div>
-        <div id="product-list" class="product-list"></div>
         <noscript>电泳涂装前处理系列包括 PB-255、PB-256、LN-279 与 LN-299。</noscript>
       </div>
     </section>
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="about-photo"><img src="./assets/industry-coils.webp" alt="金属卷材加工场景示意" width="768" height="512" loading="lazy"></div>
-      <div class="about-copy"><p class="eyebrow" lang="en">About us</p><h2 id="about-title">关于常熟益彩</h2>
+      <div class="about-copy"><h2 id="about-title">关于常熟益彩</h2>
         <p>常熟市溢彩金属表面处理剂有限公司专注于金属表面处理，产品涵盖工业清洗、磷化、无磷转化和钝化。</p>
         <p>应用覆盖汽车及零部件、家电五金、铝制品和连续卷材，包括阴极电泳与粉体涂装前处理。</p>
         <a class="about-contact" href="./company.html">查看完整公司介绍</a>
@@ -114,12 +121,18 @@
     </section>
     <section class="contact section" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-layout">
-        <div><p class="eyebrow" lang="en">Contact</p><h2 id="contact-title">联系我们</h2></div>
+        <div><h2 id="contact-title">联系我们</h2></div>
         <div class="address"><strong>常熟市溢彩金属表面处理剂有限公司</strong><address>江苏省苏州市常熟市</address><p class="pending">详细地址、电话与邮箱待补充</p><a class="technical-link" href="./company.html#company-contact">查看联系信息</a></div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>© 常熟市溢彩金属表面处理剂有限公司</span><a href="#home">返回顶部</a></div></footer>
+  <footer>
+    <div class="wrap footer-top">
+      <a class="brand" href="./index.html" aria-label="常熟益彩首页"><img src="./assets/yicai-logo.png" width="2172" height="724" alt="常熟益彩 · 金属表面处理"></a>
+      <nav aria-label="页脚导航"><a href="./index.html#solutions">行业解决方案</a><a href="./index.html#products">产品中心</a><a href="./technical.html">技术资料</a><a href="./company.html">关于益彩</a></nav>
+    </div>
+    <div class="wrap footer-inner"><span>© 常熟市溢彩金属表面处理剂有限公司</span><a href="#main">返回顶部</a></div>
+  </footer>
   <dialog id="industry-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="关闭">×</button><div id="dialog-content"></div></dialog>
 </body>
 </html>
