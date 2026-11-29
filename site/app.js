@@ -40,10 +40,13 @@ const images = slides.map((slide, index) => {
 });
 const ready = images.map(image => image.decode().then(() => true, () => false));
 const interval = 6000;
-const slideTiming = { duration: 900, easing: 'cubic-bezier(.22,.68,.16,1)' };
 let currentSlide = 0;
-let requestedSlide = 0;
-let requestedDirection = 1;
+const position = { value: 0 };
+const wrapPosition = gsap.utils.wrap(-1, slides.length - 1);
+const setImagePositions = images.map(image => gsap.quickSetter(image, 'xPercent'));
+let targetPosition = 0;
+let timeline;
+let requestToken = 0;
 let transitioning = false;
 let autoplayEnabled = !motionPreference.matches;
 let hovering = false;
@@ -52,7 +55,17 @@ let inView = true;
 let touchStart = null;
 let timer;
 
-function updateCopy(index) {
+function renderImages() {
+  setImagePositions.forEach((setPosition, index) => {
+    setPosition(wrapPosition(index - position.value) * 100);
+  });
+}
+
+gsap.set(images, { force3D: true });
+renderImages();
+hero.classList.add('is-carousel-ready');
+
+function updateSlide(index) {
   const slide = slides[index];
   heroLabel.textContent = slide.label;
   headingLines.forEach((line, i) => { line.textContent = slide.title[i] || ''; });
@@ -60,6 +73,12 @@ function updateCopy(index) {
   if (index === 0) description.replaceChildren(...initialDescription.cloneNode(true).childNodes);
   action.textContent = slide.action;
   action.href = slide.link;
+  hero.querySelector('#slide-number').textContent = String(index + 1).padStart(2, '0');
+  markers.forEach((marker, i) => marker.setAttribute('aria-pressed', String(i === index)));
+  images.forEach((image, i) => {
+    image.classList.toggle('is-active', i === index);
+    image.setAttribute('aria-hidden', String(i !== index));
+  });
 }
 
 function scheduleAutoplay() {
@@ -74,72 +93,65 @@ function scheduleAutoplay() {
   timer = setTimeout(() => showSlide(currentSlide + 1, 1), interval);
 }
 
-async function transitionToRequested() {
-  if (transitioning || requestedSlide === currentSlide) return;
-  transitioning = true;
-  clearTimeout(timer);
-  // Complete the current transition before applying the latest queued request.
-  while (requestedSlide !== currentSlide) {
-    const next = requestedSlide;
-    const direction = requestedDirection;
-    const loaded = await ready[next];
-    if (!loaded) {
-      requestedSlide = currentSlide;
-      break;
-    }
-    const outgoing = images[currentSlide];
-    const incoming = images[next];
-    incoming.classList.add('is-entering');
-    incoming.removeAttribute('aria-hidden');
-    hero.classList.add('is-transitioning');
-    hero.querySelector('#slide-number').textContent = String(next + 1).padStart(2, '0');
-    markers.forEach((marker, i) => marker.setAttribute('aria-pressed', String(i === next)));
-    if (motionPreference.matches) {
-      updateCopy(next);
-    } else {
-      const exit = outgoing.animate(
-        [{ transform: 'translateX(0)' }, { transform: 'translateX(' + (-direction * 100) + '%)' }],
-        slideTiming
-      );
-      const enter = incoming.animate(
-        [{ transform: 'translateX(' + (direction * 100) + '%)' }, { transform: 'translateX(0)' }],
-        slideTiming
-      );
-      const fadeOut = copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, fill: 'forwards' });
-      const copyTransition = fadeOut.finished.then(() => {
-        updateCopy(next);
-        fadeOut.cancel();
-        if (motionPreference.matches) return;
-        return copy.animate(
-          [{ opacity: 0, transform: 'translateX(' + (direction * 24) + 'px)' }, { opacity: 1, transform: 'translateX(0)' }],
-          { duration: 570, easing: slideTiming.easing }
-        ).finished;
-      });
-      await Promise.all([exit.finished, enter.finished, copyTransition]);
-    }
-    outgoing.classList.remove('is-active');
-    outgoing.setAttribute('aria-hidden', 'true');
-    incoming.classList.remove('is-entering');
-    incoming.classList.add('is-active');
-    currentSlide = next;
-  }
+function finishTransition() {
+  // Rebase by whole cycles after settling to keep long-running autoplay bounded.
+  position.value = currentSlide;
+  targetPosition = currentSlide;
+  renderImages();
+  gsap.set(copy, { clearProps: 'opacity,visibility,transform' });
   hero.classList.remove('is-transitioning');
   transitioning = false;
+  timeline = null;
   scheduleAutoplay();
 }
 
 function showSlide(index, direction) {
-  requestedSlide = (index + slides.length) % slides.length;
-  requestedDirection = direction;
-  void transitionToRequested();
+  const next = (index + slides.length) % slides.length;
+  if (next === currentSlide) return;
+  const step = direction > 0
+    ? (next - currentSlide + slides.length) % slides.length
+    : -((currentSlide - next + slides.length) % slides.length);
+  targetPosition += step;
+  currentSlide = next;
+  const token = ++requestToken;
+  if (timeline) timeline.kill();
+  timeline = null;
+  transitioning = true;
+  hero.classList.add('is-transitioning');
+  updateSlide(next);
   scheduleAutoplay();
+  void ready[next].then(loaded => {
+    if (token !== requestToken) return;
+    if (!loaded) {
+      currentSlide = (Math.round(position.value) % slides.length + slides.length) % slides.length;
+      position.value = currentSlide;
+      updateSlide(currentSlide);
+      finishTransition();
+      return;
+    }
+    if (motionPreference.matches) {
+      finishTransition();
+      return;
+    }
+    // Starting from the current playhead preserves position when a click interrupts.
+    timeline = gsap.timeline({ onComplete: finishTransition });
+    timeline.to(position, {
+      value: targetPosition,
+      duration: .62,
+      ease: 'power3.out',
+      onUpdate: renderImages
+    }, 0);
+    timeline.fromTo(copy, { opacity: .65, x: direction * 10 }, {
+      opacity: 1, x: 0, duration: .28, ease: 'power2.out'
+    }, 0);
+  });
 }
 
 markers.forEach((marker, index) => marker.addEventListener('click', () =>
-  showSlide(index, index < requestedSlide ? -1 : 1)
+  showSlide(index, (index - currentSlide + slides.length) % slides.length > slides.length / 2 ? -1 : 1)
 ));
-hero.querySelector('#prev-slide').addEventListener('click', () => showSlide(requestedSlide - 1, -1));
-hero.querySelector('#next-slide').addEventListener('click', () => showSlide(requestedSlide + 1, 1));
+hero.querySelector('#prev-slide').addEventListener('click', () => showSlide(currentSlide - 1, -1));
+hero.querySelector('#next-slide').addEventListener('click', () => showSlide(currentSlide + 1, 1));
 playback.addEventListener('click', () => {
   autoplayEnabled = !autoplayEnabled;
   if (autoplayEnabled) focusPaused = false;
@@ -167,16 +179,14 @@ new IntersectionObserver(([entry]) => {
 }, { threshold: .2 }).observe(hero);
 motionPreference.addEventListener('change', () => {
   autoplayEnabled = !motionPreference.matches;
-  if (motionPreference.matches) {
-    hero.getAnimations({ subtree: true }).forEach(animation => animation.finish());
-  }
+  if (motionPreference.matches && timeline) timeline.progress(1);
   scheduleAutoplay();
 });
 hero.addEventListener('keydown', event => {
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
   event.preventDefault();
   const direction = event.key === 'ArrowLeft' ? -1 : 1;
-  showSlide(requestedSlide + direction, direction);
+  showSlide(currentSlide + direction, direction);
 });
 hero.addEventListener('pointerdown', event => {
   if (event.pointerType === 'mouse' || !event.isPrimary || event.target.closest('a,button')) return;
@@ -191,7 +201,7 @@ hero.addEventListener('pointerup', event => {
   touchStart = null;
   if (Math.abs(distanceX) > 50 && Math.abs(distanceX) > Math.abs(distanceY) * 1.3) {
     const direction = distanceX < 0 ? 1 : -1;
-    showSlide(requestedSlide + direction, direction);
+    showSlide(currentSlide + direction, direction);
   }
   scheduleAutoplay();
 });
