@@ -1,12 +1,12 @@
-# 常熟益彩企业门户
+# 常熟溢彩企业门户
 
 网站采用静态 HTML、CSS 和 JavaScript。`site/` 是完整站点目录，本地、GitHub Pages 和正式服务器均使用其中的文件，无需安装前端依赖或执行构建。
 
 ## 内容与素材
 
-公司全称为常熟市溢彩金属表面处理剂有限公司，简称常熟益彩。产品中心依据项目根目录的公司介绍、通用工业与电泳涂装资料编写。首页及行业配图为生成的应用场景示意。产品信息收录于 `site/products.js`，首页文案见 `site/index.html` 与 `site/app.js`。
+公司全称为常熟市溢彩金属表面处理剂有限公司，简称常熟溢彩。产品中心依据项目根目录的公司介绍、通用工业与电泳涂装资料编写。首页及行业配图为生成的应用场景示意。产品信息收录于 `site/products.js`，首页文案见 `site/index.html` 与 `site/app.js`。
 
-全站采用已确认的 YC 图形及“常熟益彩”字标，横版 Logo 为 `site/assets/yicai-logo.png`，独立图形为 `site/assets/yicai-mark.png`。全站导航交互见 `site/navigation.js`，视觉与响应式排版在 `site/style.css` 中维护。
+全站采用已确认的 YC 图形及“常熟溢彩”字标，横版 Logo 为 `site/assets/yicai-logo.png`，独立图形为 `site/assets/yicai-mark.png`。全站导航交互见 `site/navigation.js`，视觉与响应式排版在 `site/style.css` 中维护。
 
 首页轮播使用本地加载的 GSAP 3.15.1，文件位于 `site/vendor/gsap-3.15.1.min.js`，保留了官方版权及许可头。连续操作会从当前画面位置重新计算目标，自动播放通过 GSAP delayedCall 调度，间隔为 6 秒，切换动画约 0.62 秒。鼠标停留和普通点击后继续轮播，可通过暂停按钮停止。系统减少动态效果时使用即时切换；键盘焦点进入轮播控件、页面处于后台或首屏移出可视区时暂停。
 

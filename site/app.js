@@ -19,7 +19,7 @@ const slides = [
   },
   {
     image: './assets/industry-aluminium.webp', alt: '铝挤压型材应用场景示意', label: 'About us',
-    title: ['走进', '常熟益彩'], description: '面向不同金属基材，提供从工业清洗到涂装前处理的产品。',
+    title: ['走进', '常熟溢彩'], description: '面向不同金属基材，提供从工业清洗到涂装前处理的产品。',
     link: '#about', action: '了解公司'
   }
 ];
