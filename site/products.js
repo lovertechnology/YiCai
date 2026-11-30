@@ -42,14 +42,14 @@
 
   // Source: 公司简介 pp. 12–15 and 通用工业产品介绍 pp. 5, 7, 9, 11.
   const products = [
-    { industry: 'auto', name: '硅烷处理剂', model: '硅烷成膜', description: '用于汽车及其零部件涂装前处理。锆盐与复合硅烷聚合物结合，在金属表面形成纳米级有机／无机复合膜。' },
+    { industry: 'auto', name: '硅烷处理剂', model: '硅烷成膜', description: '用于汽车及其零部件涂装前处理。采用锆盐与复合硅烷聚合物等新材料的组合，使其在金属表面形成一层具有三维网状结构的纳米级功能性有机/无机复合膜。硅烷是一项节能、环保、节约成本的优良技术。' },
     ln279,
-    { industry: 'aluminium', name: '铝材无铬钝化剂', model: 'CT-753', description: '用于铝型材和铝单板涂装前的无铬钝化。资料所列浸渍工艺包含脱脂、铝表调及纯水洗等前置工序。' },
+    { industry: 'aluminium', name: '铝材无铬钝化剂', model: 'CT-753', description: '有机聚合物型铝无铬钝化剂，适用于铝型材。用于铝型材和铝单板涂装前的无铬钝化，配套工艺包含脱脂、铝表调及纯水洗等前置工序。' },
     { industry: 'coils', name: '铝卷无铬钝化剂', model: '辊涂前处理', description: '适用于铝卷辊涂涂装前的表面处理，面向连续卷材生产线。' },
-    { industry: 'auto', name: '无镍二元系磷化液', model: '电泳前处理', description: '用于汽车及其零部件磷化处理，适配阴极电泳涂装前的金属表面处理工序。' },
+    { industry: 'auto', name: '无镍二元系磷化液', model: '电泳前处理', description: '用于汽车及其零部件磷化处理，特别适合阴极电泳前的处理。与涂料相配合，中性盐雾测试达到 1000 小时以上。' },
     { industry: 'home', name: '锰系磷化液', model: 'PF-561', description: '适用于滑动与耐磨耗处理。通用工业产品资料列有配套的浸渍工艺，涵盖脱脂、表调和磷化。' },
     { industry: 'home', name: '塑性加工磷化液', model: 'PB-508AM', description: '用于拉拔、冷挤压等塑性加工前的表面处理。工艺资料列有磷化后的水洗与润滑步骤。' },
-    { industry: 'aluminium', name: '铝轮毂无铬钝化剂', model: 'CT-773', description: '用于铝轮毂涂装前的无铬钝化，采用喷淋工艺，配合脱脂、铝表调及水洗步骤。' },
+    { industry: 'aluminium', name: '铝轮毂无铬钝化剂', model: 'CT-773', description: '无机锆钛型铝无铬钝化剂，适用于铝轮毂涂装前处理，采用喷淋工艺，配合脱脂、铝表调及水洗步骤。' },
     { industry: 'aluminium', name: '压铸铝裸膜钝化剂', model: 'AM-781', description: '用于压铸铝件裸膜钝化。通用工业产品资料列有浸渍工艺，以及压铸铝裸膜的中性盐雾评价项目。' },
     { industry: 'coils', name: '无铬耐指纹剂', model: '镀锌钢卷', description: '用于镀锌钢卷的耐指纹与防腐处理，面向卷钢表面防护。' },
     { industry: 'coils', name: '三价铬钝化剂', model: '卷钢钝化', description: '适用于镀锌钢卷的表面防腐处理。' }

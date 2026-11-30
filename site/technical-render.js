@@ -5,16 +5,14 @@ window.renderTechnicalContent = function (target, record, model) {
     if (className) item.className = className;
     return item;
   }
-  if (record.intro && !model) target.append(node('p', record.intro));
-  if (record.flow) {
-    target.append(node('h3', '工艺流程'));
-    const flow = node('ol', '', 'process-flow');
-    record.flow.forEach(step => flow.append(node('li', step)));
-    target.append(flow);
+  if (record.intro) {
+    if (record.introTitle) target.append(node('h3', record.introTitle));
+    for (const paragraph of [record.intro].flat()) target.append(node('p', paragraph));
   }
   const tables = record.tables.filter(data => !model || !data.models || data.models.includes(model));
   for (const data of tables) {
-    if (data.title.startsWith('1000') && record.preparation) {
+    if (data.preparation && record.preparation) {
+      target.append(node('h3', data.title));
       target.append(node('p', record.preparation, 'preparation-note'));
     }
     const scroll = node('div', '', 'table-scroll');
@@ -24,7 +22,7 @@ window.renderTechnicalContent = function (target, record, model) {
     const table = node('table', '', 'technical-table');
     if (data.headers.length > 2) table.classList.add('wide-table');
     if (data.process) table.classList.add('process-table');
-    table.append(node('caption', data.title));
+    table.append(node('caption', data.preparation ? '1000 升槽液的配制' : data.title));
     const head = node('thead');
     const header = node('tr');
     data.headers.forEach(label => {
@@ -47,7 +45,6 @@ window.renderTechnicalContent = function (target, record, model) {
         const lines = Array.isArray(value) ? value : [value];
         for (const line of lines) content.append(node('span', line, 'cell-line'));
         cell.append(content);
-        if (lines.some(line => line.includes('待确认'))) cell.classList.add('needs-confirmation');
         tr.append(cell);
       });
       body.append(tr);
@@ -56,10 +53,11 @@ window.renderTechnicalContent = function (target, record, model) {
     scroll.append(table);
     target.append(scroll);
   }
-  if (record.note) {
-    const note = node('aside', '', 'data-note');
-    note.append(node('strong', '数据说明'), node('p', record.note));
-    target.append(note);
+  if (record.flow) {
+    target.append(node('h3', record.flowTitle || '工艺流程'));
+    const flow = node('ol', '', 'process-flow');
+    record.flow.forEach(step => flow.append(node('li', step)));
+    target.append(flow);
   }
   const source = node('p', '资料依据《' + record.source + '》第 ' + record.page + ' 页', 'source-note');
   target.append(source);
